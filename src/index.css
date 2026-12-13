@@ -1,0 +1,212 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #ffffff;
+  color: #0a0a0a;
+}
+
+/* Subtle Raindrop Falling Animation for MIUI-style Rainy Weather State */
+@keyframes rainFall {
+  0% {
+    transform: translate3d(18px, -120px, 0) rotate(14deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.65;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(-45px, 680px, 0) rotate(14deg);
+    opacity: 0;
+  }
+}
+
+@keyframes sunPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.07);
+    opacity: 1;
+  }
+}
+
+@keyframes cloudDrift {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(18px);
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes rippleSplash {
+  0% {
+    transform: scaleX(0.4);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scaleX(1.3);
+    opacity: 0;
+  }
+}
+
+.weather-rain-streak {
+  position: absolute;
+  width: 1.5px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(226, 232, 240, 0.75));
+  animation: rainFall linear infinite;
+  pointer-events: none;
+}
+
+.weather-sun-glow {
+  animation: sunPulse 5s ease-in-out infinite;
+}
+
+.weather-cloud-drift {
+  animation: cloudDrift 9s ease-in-out infinite;
+}
+
+.weather-star {
+  animation: twinkle 3.6s ease-in-out infinite;
+}
+
+.weather-ripple {
+  animation: rippleSplash 2.2s ease-out infinite;
+}
+
+/* Custom sleek horizontal scrollbar for 24h strip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* =========================================================
+   Scoped Hero Background Breeze & Date/Season Badge Styles
+   ========================================================= */
+@keyframes heroGrassSwayA {
+  0%, 100% {
+    transform: skewX(-1.4deg) rotate(-0.5deg) translate3d(0, 0, 0);
+  }
+  42% {
+    transform: skewX(1.6deg) rotate(0.6deg) translate3d(2px, 0, 0);
+  }
+  72% {
+    transform: skewX(0.4deg) rotate(0.15deg) translate3d(1px, 0, 0);
+  }
+}
+
+@keyframes heroGrassSwayB {
+  0%, 100% {
+    transform: skewX(1.2deg) rotate(0.4deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: skewX(-1.7deg) rotate(-0.7deg) translate3d(-2px, 0, 0);
+  }
+}
+
+@keyframes heroGrassSwayC {
+  0%, 100% {
+    transform: skewX(-0.9deg) rotate(-0.3deg) translate3d(0, 0, 0);
+  }
+  38% {
+    transform: skewX(1.3deg) rotate(0.5deg) translate3d(1.5px, 0, 0);
+  }
+  76% {
+    transform: skewX(-0.3deg) rotate(-0.1deg) translate3d(-0.5px, 0, 0);
+  }
+}
+
+.hero-section {
+  background: linear-gradient(180deg, #0b1e13 0%, #11301d 55%, #163e24 100%);
+}
+
+.hero-section .hero-text-shadow {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+.hero-section .hero-season-badge {
+  background-color: rgba(12, 42, 23, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+@supports (backdrop-filter: blur(8px)) {
+  .hero-section .hero-season-badge {
+    background-color: rgba(12, 42, 23, 0.54);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+}
+
+.hero-section .hero-grass-layer {
+  transform-origin: bottom center;
+  pointer-events: none;
+}
+
+.hero-section.hero-anim-active .hero-grass-layer {
+  will-change: transform;
+}
+
+.hero-section.hero-anim-active .hero-grass-layer-1 {
+  animation: heroGrassSwayA 7.2s ease-in-out -1.4s infinite;
+}
+
+.hero-section.hero-anim-active .hero-grass-layer-2 {
+  animation: heroGrassSwayB 8.9s ease-in-out -3.7s infinite;
+}
+
+.hero-section.hero-anim-active .hero-grass-layer-3 {
+  animation: heroGrassSwayC 10.6s ease-in-out -5.2s infinite;
+}
+
+.hero-section.hero-anim-paused .hero-grass-layer {
+  animation-play-state: paused;
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-section .hero-grass-layer,
+  .hero-section.hero-anim-active .hero-grass-layer {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto !important;
+  }
+}
+
+.disease-result-highlight {
+  font-weight: 700;
+  text-transform: uppercase;
+  background-color: #fef08a;
+  color: #171717;
+  padding: 0.05em 0.3em;
+  border-radius: 0.25rem;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}

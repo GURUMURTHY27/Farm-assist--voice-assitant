@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build & TypeScript cache
+dist/
+tsconfig.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Local ML caches & SQLite database files
+server/.hf_cache/
+server/data/
+*.db
+*.db-wal
+*.db-shm
+
+# Python / legacy backend artifacts
+backend/__pycache__/
+backend/venv/
+backend/.venv/
+*.pyc
+
+# Logs & OS files
+*.log
+vite5174_*.txt
+.DS_Store
+Thumbs.db

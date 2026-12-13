@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: farm-assist-ai
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: SKIP_STARTUP_MODEL_PRELOAD
+        value: "true"
+      - key: LOW_MEMORY_MODE
+        value: "true"
+      - key: DISEASE_MODEL_URL
+        sync: false
+      - key: DISEASE_MODEL_API_KEY
+        sync: false
+      - key: GOOGLE_MAPS_API_KEY
+        sync: false
