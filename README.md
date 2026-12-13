@@ -2,6 +2,8 @@
 
 **Tagline:** *Empowering Farmers With Smart Solutions!*
 
+**Live Deployment:** [https://farm-assist-d762.onrender.com/#home](https://farm-assist-d762.onrender.com/#home)
+
 ## Features Implemented
 - **Page 1 — Welcome & Preferences**: Language selection (English, Kannada, Hindi, Telugu, Tamil, Malayalam), Voice Assistant ON/OFF toggle, `localStorage` persistence, and zero-login onboarding.
 - **Page 2 — Main Homepage**: Monochrome professional UI (`#FFFFFF` / `#0A0A0A` with `#16A34A` green status indicators), Hero section, 4 core feature cards with Explore buttons, Pincode location tracking beside AI Crop Adviser & Crop Yield AI, one-week weather forecast on Crop Diseases AI, Advantages, Limitations, Future Scope, Help & FAQ with helpline numbers, Contact & Feedback, and Footer.
