@@ -1,6 +1,5 @@
-# Farm-Assist AI — Smart Agriculture Web Application
+# Farm-Assist AI — Smart Agriculture Web Application With Voice Assistance 
 
-**Tagline:** *Empowering Farmers With Smart Solutions!*
 
 **Live Deployment:** [https://farm-assist-d762.onrender.com/#home](https://farm-assist-d762.onrender.com/#home)
 
